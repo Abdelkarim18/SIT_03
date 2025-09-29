@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Site généré dynamiquement_002</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background:#f4f4f4; }
+    header { background: #333; color: white; padding: 1rem; }
+    header h1 { margin: 0; }
+    nav a { color: white; margin: 0 10px; text-decoration: none; }
+    .container { padding: 1rem; }
+    .card {
+      background: white; padding: 1rem; margin: 1rem 0;
+      border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    // Tableau de données (exemple : portfolio ou blog)
+    const projets = [
+      { titre: "Projet 1", description: "Un petit site en HTML/CSS.", lien: "#" },
+      { titre: "Projet 2", description: "Application générée avec JavaScript.", lien: "#" },
+      { titre: "Projet 3", description: "Exemple d’un mini-jeu en JS.", lien: "#" }
+    ];
+
+    // Sélectionne le conteneur
+    const app = document.getElementById("app");
+
+    // Ajoute un header
+    app.innerHTML = `
+      <header>
+        <h1>Mon site JS</h1>
+        <nav>
+          <a href="#projets">Projets</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+      <div class="container">
+        <section id="projets">
+          <h2>Mes Projets</h2>
+          <div id="listeProjets"></div>
+        </section>
+        <section id="contact">
+          <h2>Contact</h2>
+          <p>Écris-moi à <a href="mailto:test@example.com">test@example.com</a></p>
+        </section>
+      </div>
+    `;
+
+    // Génère dynamiquement les projets
+    const liste = document.getElementById("listeProjets");
+    projets.forEach(projet => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `
+        <h3>${projet.titre}</h3>
+        <p>${projet.description}</p>
+        <a href="${projet.lien}">Voir le projet</a>
+      `;
+      liste.appendChild(div);
+    });
+  </script>
+</body>
+</html>
+
+
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/Abdelkarim18/SIT_03.git
+git push -u origin main
